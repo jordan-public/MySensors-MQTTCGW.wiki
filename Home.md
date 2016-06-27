@@ -28,4 +28,13 @@ Here is a simple way:
 - Install Mosquitto MTQQ server (download from http://mosquitto.org/download/ and follow the instructions).  Try it without authentication first - no username or password, anyone can get in.  Don't worry, this is still inside your own LAN.  
 - Install an MQTT Client.  One with graphical user interface makes it easier, for example MQTT.fx (http://mqttfx.jfx4ee.org/index.php/download).  Run it, connect to your Mosquitto MQTT Broker.  Subscribe to the topic "MyMQTT/#".  That means we are listening to all MySensors sensors connected to our Gateway, or every topic that starts with "MyMQTT/".  
 - Build and set up the Gateway as described above.  Start it.  You will see a message in MQTT.fx with topic "MyMQTT/0/0/V_UNKNOWN" and payload "GATEWAY CONNECTED".  Your Gateway is connected.  
-- Build a sensor.  Easy one to try is 
+- Build a sensor.  Easy one to try is RelayWithButtonActuator from MySensors examples.  Turn it on and observe the MQTT Client (MQTT.fx).  The sensor will announce itself with a few messages (let's not go into that now).  
+- Try the communication.  Push the button on the RelayWithButtonActuator.  The relay turns on, but we can also see a new message in the MQTT client under topic "MyMQTT/20/1/V_LIGHT" with payload "1" telling us that the relay went on.  Now let's go the other way and control the relay via MQTT messages: using the MQTT client publish a message on topic "MyMQTT/20/1/V_LIGHT" with payload "1".  The relay turns off.  That's it.  
+
+## What's next
+- Security.  Configure authentication (usernames and passwords) on your MQTT Broker (Mosquitto).  
+- Configure bridges to other MQTT Brokers.  For example bridge your home and your friend's home and expose only a subtree, allowing your friend to control only a specific subset of your home.  Just make sure you are using secure channels, like VPN, stunnel or WebSockets over HTTPS.
+- Configure Home Automation Controller that connects to your MQTT Broker. Or maybe write your own web front end or mobile app.  
+- Configure a bridge between your MQTT Broker and Amazon AWS IoT MQTT.  Now all your controls are in YOUR OWN SECURE CLOUD. 
+
+Have fun!  
