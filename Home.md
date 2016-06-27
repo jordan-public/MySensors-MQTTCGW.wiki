@@ -1,7 +1,7 @@
 Welcome to the MySensors-MQTTCGW wiki!
 
 ## What is this?
-MQTTCGW is a Gateway for MySensors.  It runs on ESP8266 and connects to any MQTT Broker (Server) on the network as a client.  For example, we can install a Mosquitto MQTT Broker on our local Mac OS X machine.  This Gateway can connect to it and publish MQTT messages for each MySensor activity, and vice versa, it will convert the MQTT messages on the appropriate topic to messages sent to MySensor sensors.  
+MQTTCGW is a Gateway for the MySensors radio network.  It runs on ESP8266 and connects to any MQTT Broker (Server) on the network as a client.  For example, we can install a Mosquitto MQTT Broker on our local Mac OS X machine.  This Gateway can connect to it and publish MQTT messages for each MySensor activity, and vice versa, it will convert the MQTT messages on the appropriate topic to messages sent to MySensor sensors.  
 
 ## What is the difference between this and the MQTTGateway or Esp8266Gateway from MySensors Examples?
 
