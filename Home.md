@@ -9,7 +9,7 @@ Both MQTTGateway or Esp8266Gateway are Servers.
 - MQTTGateway is an MQTT Broker (Server).  MQTT Clients can send messages to it to translate to the radio network.  However because it is running on the poor little Atmel328 microcontroller, it has to be limited in juicy features such as security, bridging, QOS, etc.  
 - Esp8266Gateway is similar to the SerialGateway, but instead of Serial Port connection it takes TCP connections.  Nothing to do with MQTT.  
 
-MQTTCGW (stands for for MQTT Client GateWay) is a Gateway that makes each MySensors sensor on the radio network look like an MQTT Client to the MQTT Broker (Server), exchanging messages in both directions.  
+MQTTCGW (stands for for MQTT Client GateWay) is a Gateway that makes each MySensors sensor on the radio network look like an MQTT Client to the MQTT Broker (Server), exchanging messages in both directions.  Because this MQTT Broker can run on a powerful machine such as Raspberry Pi, Beaglebone, desktop computer, or even in the Cloud we can take advantage of a full-featured MQTT implementation (and there are many such - see http://mqtt.org).  
 
 ## How to build the hardware
 Just follow the instructions on https://www.mysensors.org/build/esp8266_gateway
