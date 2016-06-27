@@ -20,3 +20,12 @@ In the file MQTTCGW-ESP8266.ino change the following:
     const int mqtt_port = 1883; // This is the MQTT standard port.  Change it if needed. 
     const char *mqttUser = NULL; // MQTT username goes here if there is any.  Otherwise NULL
     const char *mqttPassword = NULL; // MQTT password goes here if there is any.  Otherwise NULL
+
+Save the changes. Connect the ESP8266. Select NoteMCU as Board and the appropriate port and click on the Arduino Upload button (with NodeMCU you don't have to worry about putting the ESP8266 processor in Program Mode).  The Gateway will start running.  That's it.  
+
+## How to test it
+Here is a simple way:
+- Install Mosquitto MTQQ server (download from http://mosquitto.org/download/ and follow the instructions).  Try it without authentication first - no username or password, anyone can get in.  Don't worry, this is still inside your own LAN.  
+- Install an MQTT Client.  One with graphical user interface makes it easier, for example MQTT.fx (http://mqttfx.jfx4ee.org/index.php/download).  Run it, connect to your Mosquitto MQTT Broker.  Subscribe to the topic "MyMQTT/#".  That means we are listening to all MySensors sensors connected to our Gateway, or every topic that starts with "MyMQTT/".  
+- Build and set up the Gateway as described above.  Start it.  You will see a message in MQTT.fx with topic "MyMQTT/0/0/V_UNKNOWN" and payload "GATEWAY CONNECTED".  Your Gateway is connected.  
+- Build a sensor.  Easy one to try is 
